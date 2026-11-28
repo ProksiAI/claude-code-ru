@@ -1,0 +1,36 @@
+{
+  "name": "claude-code-ru",
+  "version": "0.1.0",
+  "description": "Открытый установщик, менеджер профилей, аудит подлинности (thinking.signature / кэш / инъекции) и сравнение цен API-прокси для Claude Code, Codex, OpenCode и Cursor в РФ",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/ProksiAI/claude-code-ru",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ProksiAI/claude-code-ru.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "claude-code-ru": "./bin/claude-code-ru.mjs",
+    "cc-ru": "./bin/claude-code-ru.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/claude-code-ru.mjs ui",
+    "test": "node --test test/*.test.mjs",
+    "build:bundle": "node ./scripts/build-bundle.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-russia",
+    "claude-api",
+    "codex",
+    "opencode",
+    "cursor",
+    "anthropic",
+    "llm-proxy",
+    "thinking-signature",
+    "vibe-coding"
+  ]
+}
