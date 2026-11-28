@@ -18,7 +18,7 @@
   },
   "scripts": {
     "start": "node ./bin/claude-code-ru.mjs ui",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test",
     "build:bundle": "node ./scripts/build-bundle.mjs"
   },
   "keywords": [

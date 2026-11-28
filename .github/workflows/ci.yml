@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - run: node --test test/*.test.mjs
+      - run: node --test
       - run: node scripts/build-bundle.mjs
       - run: node dist/claude-code-ru.cjs --help
       - run: node dist/claude-code-ru.cjs compare --offline
