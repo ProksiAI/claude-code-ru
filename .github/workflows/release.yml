@@ -1,0 +1,74 @@
+name: Release Binaries (SEA)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x64
+            ext: ""
+          - os: macos-latest
+            target: macos-arm64
+            ext: ""
+          - os: macos-13
+            target: macos-x64
+            ext: ""
+          - os: windows-latest
+            target: win-x64
+            ext: ".exe"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test test/*.test.mjs
+      - run: node scripts/build-bundle.mjs
+      - run: node --experimental-sea-config dist/sea-config.json
+
+      - name: Package binary (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          cp "$(command -v node)" "dist/claude-code-ru-${{ matrix.target }}"
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            codesign --remove-signature "dist/claude-code-ru-${{ matrix.target }}" || true
+            npx --yes postject "dist/claude-code-ru-${{ matrix.target }}" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 --macho-segment-name NODE_SEA
+            codesign --sign - "dist/claude-code-ru-${{ matrix.target }}"
+          else
+            npx --yes postject "dist/claude-code-ru-${{ matrix.target }}" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+          fi
+
+      - name: Package binary (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $nodePath = (Get-Command node).Source
+          $outExe = "dist/claude-code-ru-${{ matrix.target }}.exe"
+          Copy-Item $nodePath $outExe
+          npx --yes postject $outExe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude-code-ru-${{ matrix.target }}
+          path: dist/claude-code-ru-${{ matrix.target }}${{ matrix.ext }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>claude-code-ru — Установка, аудит прокси и цены API РФ</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>claude-code-ru</strong>
+            <span data-i18n="brand.sub">Open Source CLI &amp; Auditor</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item active" data-tab="setup" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span data-i18n="tab.setup">Установка и настройка</span>
+          </button>
+
+          <button class="nav-item" data-tab="audit" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span data-i18n="tab.audit">Аудит прокси</span>
+          </button>
+
+          <button class="nav-item" data-tab="compare" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span data-i18n="tab.compare">Сравнение цен РФ</span>
+          </button>
+
+          <button class="nav-item" data-tab="profiles" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+              <circle cx="8" cy="12" r="2"></circle>
+              <path d="M14 10h4"></path>
+              <path d="M14 14h2"></path>
+            </svg>
+            <span data-i18n="tab.profiles">Профили и бэкапы</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="active-profile-card" id="sidebar-profile-card">
+          <div class="mini-label" data-i18n="side.activeProfile">Активный профиль</div>
+          <div class="mini-value" id="sidebar-profile-name">—</div>
+          <div class="mini-meta mono" id="sidebar-profile-meta" data-i18n="side.noProfile">Не выбран</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="local-pill" title="Strictly bound to 127.0.0.1">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">127.0.0.1</span>
+          </div>
+          <div class="footer-controls">
+            <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+              <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+              <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </button>
+            <button class="icon-btn mono" id="lang-toggle" type="button">EN</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="content-wrap">
+        <!-- TAB 1: SETUP -->
+        <section class="panel active" id="panel-setup">
+          <header class="page-head">
+            <div>
+              <h1 data-i18n="setup.h1">Установка и подключение CLI</h1>
+              <p class="muted" data-i18n="setup.lead">Установка в обход блокировок РФ через npm, выбор провайдера и безопасная запись конфигов с авто-бэкапом.</p>
+            </div>
+            <button class="btn ghost sm" id="refresh-doctor" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+              <span data-i18n="doc.refresh">Проверить</span>
+            </button>
+          </header>
+
+          <div class="card">
+            <div class="card-title-row">
+              <div>
+                <h2 data-i18n="doc.title">Окружение и установленные CLI</h2>
+                <p class="muted" data-i18n="doc.sub">Официальный скрипт claude.ai/install в РФ заблокирован. Установка через npm работает напрямую без VPN.</p>
+              </div>
+            </div>
+            <div class="doctor-grid" id="doctor-list"></div>
+            <pre class="console-out hidden" id="install-log"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <div>
+                <h2 data-i18n="cfg.title">Провайдер и инструменты</h2>
+                <p class="muted" data-i18n="cfg.sub">Перед изменением каждого файла автоматически сохраняется резервная копия .bak.</p>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <span class="field-label" data-i18n="cfg.provider">Выберите провайдера</span>
+              <div class="preset-grid" id="setup-provider-grid"></div>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span data-i18n="cfg.url">Base URL (без /v1 для Claude Code)</span>
+                <input id="setup-url" type="url" placeholder="https://proksiai.com" />
+              </label>
+              <label class="field">
+                <span data-i18n="cfg.model">Модель по умолчанию</span>
+                <input id="setup-model" type="text" value="claude-sonnet-5-5" />
+              </label>
+              <label class="field full">
+                <span data-i18n="cfg.key">API-ключ (хранится только локально на вашем компьютере)</span>
+                <div class="input-with-btn">
+                  <input id="setup-key" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="eye-btn" data-toggle-eye="setup-key" type="button" aria-label="Show or hide API key">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <div class="section-block">
+              <span class="field-label" data-i18n="cfg.tools">Куда записать настройки</span>
+              <div class="tools-grid" id="setup-tools"></div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn primary" id="apply-setup" type="button" data-i18n="cfg.apply">Сохранить профиль и применить</button>
+              <button class="btn ghost" id="goto-audit" type="button" data-i18n="cfg.testNow">Проверить этот прокси аудитом →</button>
+            </div>
+
+            <div class="result-box hidden" id="setup-result"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: AUDIT -->
+        <section class="panel" id="panel-audit">
+          <header class="page-head">
+            <div>
+              <h1 data-i18n="aud.title">Аудит прокси</h1>
+              <p class="muted" data-i18n="aud.sub">Проверка подлинности thinking.signature, скрытой инъекции системного промпта, Prompt Caching, Tool Calling и TTFT.</p>
+            </div>
+          </header>
+
+          <div class="card">
+            <div class="section-block">
+              <span class="field-label" data-i18n="aud.provider">Быстрый выбор адреса</span>
+              <div class="preset-grid" id="audit-provider-grid"></div>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Base URL</span>
+                <input id="audit-url" type="url" placeholder="https://proksiai.com" />
+              </label>
+              <label class="field">
+                <span data-i18n="aud.model">Модель</span>
+                <input id="audit-model" type="text" value="claude-sonnet-5-5" />
+              </label>
+              <label class="field">
+                <span data-i18n="aud.proto">Протокол</span>
+                <div class="segmented" id="audit-proto-seg">
+                  <button type="button" class="seg-btn active" data-proto="auto">Auto</button>
+                  <button type="button" class="seg-btn" data-proto="anthropic">Anthropic</button>
+                  <button type="button" class="seg-btn" data-proto="openai">OpenAI</button>
+                </div>
+              </label>
+              <label class="field">
+                <span>API Key</span>
+                <div class="input-with-btn">
+                  <input id="audit-key" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="eye-btn" data-toggle-eye="audit-key" type="button" aria-label="Show or hide API key">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <div class="switches-row">
+              <label class="switch-label">
+                <input type="checkbox" class="switch-input" id="audit-cache" checked />
+                <span class="switch-track"></span>
+                <span data-i18n="aud.chkCache">Проверять Prompt Caching (~2.2K токенов)</span>
+              </label>
+              <label class="switch-label">
+                <input type="checkbox" class="switch-input" id="audit-tools" checked />
+                <span class="switch-track"></span>
+                <span data-i18n="aud.chkTools">Проверять Tool Calling</span>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button class="btn primary" id="run-audit" type="button" data-i18n="aud.run">Запустить аудит</button>
+              <button class="btn ghost hidden" id="copy-audit-md" type="button" data-i18n="aud.copyMd">Копировать Markdown-отчёт</button>
+            </div>
+          </div>
+
+          <div class="hidden" id="audit-results"></div>
+        </section>
+
+        <!-- TAB 3: COMPARE -->
+        <section class="panel" id="panel-compare">
+          <header class="page-head">
+            <div>
+              <h1 data-i18n="cmp.title">Сравнение цен РФ-провайдеров</h1>
+              <p class="muted" id="cmp-meta"></p>
+            </div>
+            <button class="btn ghost sm" id="refresh-prices" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+              <span data-i18n="cmp.refresh">Обновить live-цены</span>
+            </button>
+          </header>
+
+          <div class="kpi-grid" id="cmp-kpis">
+            <div class="kpi-card highlight">
+              <div class="kpi-label" data-i18n="cmp.kpiBest">Лучший тариф / мес</div>
+              <div class="kpi-val mono" id="kpi-best-val">—</div>
+              <div class="kpi-sub" id="kpi-best-sub">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="cmp.kpiProxyApi">Экономия vs ProxyAPI</div>
+              <div class="kpi-val mono ok-text" id="kpi-proxyapi-val">—</div>
+              <div class="kpi-sub" id="kpi-proxyapi-sub">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="cmp.kpiAitunnel">Экономия vs AITunnel</div>
+              <div class="kpi-val mono ok-text" id="kpi-aitunnel-val">—</div>
+              <div class="kpi-sub" id="kpi-aitunnel-sub">—</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="calc-top-bar">
+              <div class="field model-select-wrap">
+                <span data-i18n="cmp.model">Модель</span>
+                <select id="cmp-model"></select>
+              </div>
+              <div class="workload-presets">
+                <span class="field-label" data-i18n="cmp.presets">Сценарий нагрузки</span>
+                <div class="segmented" id="workload-presets">
+                  <button type="button" class="seg-btn" data-in="5" data-out="0.5" data-cache="65" data-i18n="cmp.pSolo">Соло (5M)</button>
+                  <button type="button" class="seg-btn active" data-in="10" data-out="1.5" data-cache="70" data-i18n="cmp.pCode">Claude Code (10M)</button>
+                  <button type="button" class="seg-btn" data-in="25" data-out="3.5" data-cache="75" data-i18n="cmp.pHeavy">Тяжёлый dev (25M)</button>
+                  <button type="button" class="seg-btn" data-in="50" data-out="7" data-cache="75" data-i18n="cmp.pTeam">Команда 5 чел (50M)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sliders-grid">
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span data-i18n="cmp.inLabel">Вход в месяц</span>
+                  <strong class="mono"><span id="val-input">10</span>M tok</strong>
+                </div>
+                <input class="range-input" id="cmp-input" type="range" min="1" max="100" step="1" value="10" />
+              </label>
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span data-i18n="cmp.outLabel">Выход в месяц</span>
+                  <strong class="mono"><span id="val-output">1.5</span>M tok</strong>
+                </div>
+                <input class="range-input" id="cmp-output" type="range" min="0.5" max="20" step="0.5" value="1.5" />
+              </label>
+              <label class="slider-field">
+                <div class="slider-head">
+                  <span data-i18n="cmp.cacheLabel">Доля кэша</span>
+                  <strong class="mono"><span id="val-cache">70</span>%</strong>
+                </div>
+                <input class="range-input" id="cmp-cache" type="range" min="0" max="90" step="5" value="70" />
+              </label>
+            </div>
+
+            <div class="switches-row">
+              <label class="switch-label">
+                <input type="checkbox" class="switch-input" id="cmp-bundle" />
+                <span class="switch-track"></span>
+                <span data-i18n="cmp.bundle">30-дневный пакет ProksiAI (+54% бонус / ~-35%)</span>
+              </label>
+              <label class="switch-label">
+                <input type="checkbox" class="switch-input" id="cmp-usdt" />
+                <span class="switch-track"></span>
+                <span data-i18n="cmp.usdt">Оплата в USDT (убирает +8% СБП и даёт +3% бонус)</span>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table class="cmp-table" id="cmp-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="cmp.colProv">Провайдер</th>
+                    <th data-i18n="cmp.colIn">Вход ₽/1M</th>
+                    <th data-i18n="cmp.colOut">Выход ₽/1M</th>
+                    <th data-i18n="cmp.colCache">Кэш ₽/1M</th>
+                    <th data-i18n="cmp.colTotal">Итого в месяц</th>
+                    <th data-i18n="cmp.colPay">Оплата и условия</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PROFILES & BACKUPS -->
+        <section class="panel" id="panel-profiles">
+          <header class="page-head">
+            <div>
+              <h1 data-i18n="prof.h1">Профили и резервные копии</h1>
+              <p class="muted" data-i18n="prof.sub">Быстрое переключение провайдеров. Ключи хранятся только в ~/.claude-code-ru/profiles.json.</p>
+            </div>
+          </header>
+
+          <div class="two-col-cards">
+            <div class="card">
+              <div class="card-title-row">
+                <h2 data-i18n="prof.title">Сохранённые профили</h2>
+              </div>
+              <div id="profiles-list" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <h2 data-i18n="bak.title">Резервные копии (.bak)</h2>
+              </div>
+              <div id="backups-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
